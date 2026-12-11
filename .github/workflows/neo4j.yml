@@ -9,11 +9,15 @@ jobs:
   neo4j-tests:
     if: ${{ github.event.pull_request.draft == false }}
     runs-on: ubuntu-latest
-    name: Run Jest tests
+    name: Run Jest tests on Neo4j ${{ matrix.neo4j-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        neo4j-version: ['5', '2025', '2026.09', 'latest']
 
     services:
       neo4j:
-        image: neo4j
+        image: neo4j:${{ matrix.neo4j-version }}
         env:
           NEO4J_AUTH: neo4j/nothing123
         ports:

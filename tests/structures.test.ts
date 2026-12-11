@@ -12,6 +12,8 @@ import Point2D from '../src/protocol/structures/v1/Point2D';
 import Point3D from '../src/protocol/structures/v1/Point3D';
 import DateTime from '../src/protocol/structures/v5/DateTime';
 import DateTimeZoneId from '../src/protocol/structures/v5/DateTimeZoneId';
+import { V6_1 } from '../src/protocol/V6_1';
+import { Uuid } from '../src/packstream/v1_1/Uuid';
 import { connect } from './utils';
 
 jest.setTimeout(15000);
@@ -257,6 +259,24 @@ test('Point3D roundtrip as query parameter', async () => {
         expect(result.x).toBeCloseTo(pt.x, 4);
         expect(result.y).toBeCloseTo(pt.y, 4);
         expect(result.z).toBeCloseTo(pt.z, 4);
+    } finally {
+        conn.disconnect();
+    }
+});
+
+test('Uuid roundtrip as query parameter (Bolt 6.1+)', async () => {
+    const { protocol, conn } = await connect();
+    const p = protocol as any;
+    try {
+        if (!(protocol instanceof V6_1)) {
+            return;
+        }
+        const uuid = new Uuid('4288f64c-fcfa-432d-8535-c0d3a32b7d04');
+        const records = await runQuery(p, 'RETURN $val AS result', { val: uuid });
+        expect(records.length).toBe(1);
+        const result = records[0][0] as Uuid;
+        expect(result).toBeInstanceOf(Uuid);
+        expect(result.value).toBe(uuid.value);
     } finally {
         conn.disconnect();
     }

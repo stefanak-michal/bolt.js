@@ -13,6 +13,8 @@ import { WithLogon } from './mixins/v5_1/WithLogon';
 import { WithLogoff } from './mixins/v5_1/WithLogoff';
 import { WithTelemetry } from './mixins/v5_4/WithTelemetry';
 import { v5_1Transitions } from './transitions/v5_1';
+import { IPacker } from '../packstream/IPacker';
+import { IUnpacker } from '../packstream/IUnpacker';
 import { Packer } from '../packstream/v1/Packer';
 import { Unpacker } from '../packstream/v1/Unpacker';
 import { IConnection } from '../connection/IConnection';
@@ -54,8 +56,12 @@ export class V6 extends AProtocol implements iVersionedProtocol {
     logoff = WithLogoff;
     telemetry = WithTelemetry;
 
-    constructor(connection: IConnection) {
-        super(connection, new Packer(), new Unpacker(unpackStructureMap));
+    constructor(
+        connection: IConnection,
+        packer: IPacker = new Packer(),
+        unpacker: IUnpacker = new Unpacker(unpackStructureMap)
+    ) {
+        super(connection, packer, unpacker);
         this.serverState = ServerState.NEGOTIATION;
     }
 }
