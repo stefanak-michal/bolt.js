@@ -23,6 +23,7 @@ export { V5_1 } from './protocol/V5_1';
 export { V5_3 } from './protocol/V5_3';
 export { V5_4 } from './protocol/V5_4';
 export { V6 } from './protocol/V6';
+export { V6_1 } from './protocol/V6_1';
 
 // Enums
 export { default as Signature } from './enum/Signature';
@@ -37,3 +38,4 @@ export { PackFloat, PackInteger } from './packstream/decorators';
 
 // Explicit int/float wrappers for query parameters and ad-hoc values
 export { Integer, Float } from './packstream/types';
+export { Uuid } from './packstream/v1_1/Uuid';

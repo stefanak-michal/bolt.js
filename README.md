@@ -12,7 +12,7 @@ JavaScript/TypeScript library for communication with graph databases over WebSoc
 
 ## :label: Version support
 
-This library supports **Bolt <= 6**.
+This library supports **Bolt <= 6.1**.
 
 ## :books: Supported ecosystems
 
@@ -214,6 +214,7 @@ Server state is not reported by the server but is derived from received response
 | Date / Time etc.    | Temporal structure classes (`Date`, `Time`, …) |
 | Point               | `Point2D` / `Point3D` structure classes        |
 | Vector _(Bolt 6)_   | `Vector` structure class                       |
+| UUID _(Bolt 6.1)_   | `Uuid` class                                   |
 
 ### Integer vs Float
 

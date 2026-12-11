@@ -12,6 +12,7 @@ import { V5_1 } from './protocol/V5_1';
 import { V5_3 } from './protocol/V5_3';
 import { V5_4 } from './protocol/V5_4';
 import { V6 } from './protocol/V6';
+import { V6_1 } from './protocol/V6_1';
 
 const BOLT_MAGIC = new Uint8Array([0x60, 0x60, 0xb0, 0x17]);
 
@@ -33,10 +34,8 @@ export class Bolt {
         return proposals;
     }
 
-    static packstreamVersion: number = 1;
-
     static versions: Version[] = [
-        { major: 6 },
+        { major: 6, minor: 1, range: 1 },
         { major: 5, minor: 8, range: 8 },
         { major: 4, minor: 4, range: 4 },
         { major: 3 },
@@ -76,10 +75,10 @@ export class Bolt {
     }
 
     private static instantiate(connection: IConnection, major: number, minor: number): AProtocol {
-        if (Bolt.packstreamVersion !== 1) {
-            throw new Error(`Unsupported PackStream version: ${Bolt.packstreamVersion}`);
+        if (major === 6) {
+            if (minor >= 1) return new V6_1(connection);
+            return new V6(connection);
         }
-        if (major === 6) return new V6(connection);
         if (major === 5) {
             if (minor >= 4) return new V5_4(connection);
             if (minor >= 3) return new V5_3(connection);

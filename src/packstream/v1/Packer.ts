@@ -1,10 +1,11 @@
 import IStructure from '../../protocol/structures/IStructure';
 import { getFieldPackType } from '../decorators';
+import { IPacker } from '../IPacker';
 import { Float, Integer } from '../types';
 
 const TEXT_ENCODER = new TextEncoder();
 
-export class Packer {
+export class Packer implements IPacker {
     pack(signature: number, ...fields: unknown[]): Uint8Array {
         const parts: Uint8Array[] = [];
 
@@ -17,7 +18,7 @@ export class Packer {
         return concat(parts);
     }
 
-    private packValue(value: unknown): Uint8Array {
+    protected packValue(value: unknown): Uint8Array {
         if (value === null || value === undefined) return new Uint8Array([0xc0]);
         if (typeof value === 'boolean') return new Uint8Array([value ? 0xc3 : 0xc2]);
         if (typeof value === 'bigint') return this.packInt64(value);
