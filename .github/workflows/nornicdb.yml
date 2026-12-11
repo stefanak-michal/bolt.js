@@ -14,6 +14,8 @@ jobs:
     services:
       nornicdb:
         image: timothyswt/nornicdb-amd64-cpu:latest
+        env:
+          NORNICDB_ENCRYPTION_MODE: plaintext
         ports:
           - 7687:7687
           - 7474:7474
